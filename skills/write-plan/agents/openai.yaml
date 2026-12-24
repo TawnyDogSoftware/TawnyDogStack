@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Plan"
+  short_description: "Turn a feature idea into an implementation-ready plan"
+  default_prompt: "Use $write-plan to work through this feature and save an implementation plan."
