@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review to Plan"
+  short_description: "Turn review findings into a verified remediation plan"
+  default_prompt: "Use $review-to-plan to check these findings against the current code and prepare a prioritized remediation plan."

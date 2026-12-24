@@ -31,3 +31,9 @@ You can also invoke the skill directly with `$write-plan` in Codex or `/write-pl
 Try “Review the Renovate PRs” for an assessment or “Take care of dependency updates” to prepare fixes and approve the merge order yourself. “Merge all safe Dependabot updates” authorizes the agent to merge verified updates in sequence. It flags changes that need a product or architecture decision and reports any gaps in local testing.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill dependency-updates`.
+
+### [review-to-plan](skills/review-to-plan/SKILL.md)
+
+Try “Combine these two reviews and the PR comments into a plan for what to fix before release.” The agent checks each finding against the current code, preserves the original references, and groups related fixes into work packages with regression tests. The plan stays local unless you ask to publish it.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill review-to-plan`.
