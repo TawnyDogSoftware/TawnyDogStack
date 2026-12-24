@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fix CI"
+  short_description: "Diagnose CI failures and verify fixes for flaky tests"
+  default_prompt: "Use $fix-ci to diagnose the failing checks on this PR, fix their causes, and monitor the new run."

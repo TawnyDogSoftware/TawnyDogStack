@@ -37,3 +37,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Try “Combine these two reviews and the PR comments into a plan for what to fix before release.” The agent checks each finding against the current code, preserves the original references, and groups related fixes into work packages with regression tests. The plan stays local unless you ask to publish it.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill review-to-plan`.
+
+### [fix-ci](skills/fix-ci/SKILL.md)
+
+Ask “Why is CI failing?” for a diagnosis, “Fix CI locally” for a local patch, or “Get this PR green” to push fixes and monitor the checks. The agent investigates flaky tests even after a passing rerun and tells you directly if it runs out of useful leads.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill fix-ci`.
