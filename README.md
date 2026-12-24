@@ -43,3 +43,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Ask “Why is CI failing?” for a diagnosis, “Fix CI locally” for a local patch, or “Get this PR green” to push fixes and monitor the checks. The agent investigates flaky tests even after a passing rerun and tells you directly if it runs out of useful leads.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill fix-ci`.
+
+### [audit-plans](skills/audit-plans/SKILL.md)
+
+Try “Audit all our plans and tell me what's still missing before release.” The agent checks requirements against the code, tests, and available deployment evidence. It looks for gaps between plans, preserves the original documents, and saves a separate audit report and remediation plan.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill audit-plans`.

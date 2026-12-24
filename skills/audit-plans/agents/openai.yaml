@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Plans"
+  short_description: "Check planned work against code, tests, and rollout evidence"
+  default_prompt: "Use $audit-plans to check what shipped, what was verified, and what remains across our implementation plans."
