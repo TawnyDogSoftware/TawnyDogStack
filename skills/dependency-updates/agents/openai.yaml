@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Updates"
+  short_description: "Review, fix, and coordinate dependency bot pull requests"
+  default_prompt: "Use $dependency-updates to review outstanding dependency bot PRs and recommend a safe merge order."

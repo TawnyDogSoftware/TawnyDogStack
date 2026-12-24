@@ -25,3 +25,9 @@ npx skills add TawnyDogSoftware/TawnyDogStack --skill '*'
 Try “Let's make a plan for adding organization support.” The agent checks the repository, asks about consequential decisions, and saves an implementation plan that a fresh agent can follow. It follows local planning conventions and defaults to `plans/`. By default, it leaves the plan uncommitted.
 
 You can also invoke the skill directly with `$write-plan` in Codex or `/write-plan` in Claude Code.
+
+### [dependency-updates](skills/dependency-updates/SKILL.md)
+
+Try “Review the Renovate PRs” for an assessment or “Take care of dependency updates” to prepare fixes and approve the merge order yourself. “Merge all safe Dependabot updates” authorizes the agent to merge verified updates in sequence. It flags changes that need a product or architecture decision and reports any gaps in local testing.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill dependency-updates`.
