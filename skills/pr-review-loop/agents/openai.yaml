@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Review Loop"
+  short_description: "Watch pull requests and coordinate authorized repairs"
+  default_prompt: "Use $pr-review-loop to babysit this PR until it is clean, fixing CI failures and actionable review feedback."

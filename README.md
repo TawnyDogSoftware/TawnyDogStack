@@ -109,3 +109,11 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Jackrabbit is maintained independently. When a new version lands on its public `main` branch, the [publication workflow](https://github.com/TawnyDogSoftware/jackrabbit-review/actions/workflows/sync-tawnydogstack.yml) proposes the skill and MIT license in a TawnyDogStack PR. The stack includes the version accepted through review. Make changes upstream, as the next sync replaces the mirrored directory.
 
 To use the latest public version independently, run `npx skills add TawnyDogSoftware/jackrabbit-review --skill jackrabbit-review`.
+
+### [pr-review-loop](skills/pr-review-loop/SKILL.md)
+
+Ask “Babysit this PR until it's clean” to fix CI and feedback as they arrive, or “Watch these PRs overnight and notify me about failures” for alerts only. Monitoring uses the host's native tools and requires an explicit request. The default clean condition includes five quiet minutes and a final check.
+
+Availability depends on the host's wake-up and timing capabilities. The [companion interface](skills/pr-review-loop/references/companion.md) is a design for future development. No background service is installed.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill pr-review-loop`.
