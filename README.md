@@ -103,3 +103,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 “Yeet it” reviews, commits, and pushes the intended changes, then opens or updates a PR. On the default branch, it creates a feature branch first. Say “I've already pushed. Create a PR” to leave local work untouched and describe the entire published branch.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill yeet`.
+
+### [Jackrabbit Review](https://github.com/TawnyDogSoftware/jackrabbit-review)
+
+Jackrabbit is maintained independently. When a new version lands on its public `main` branch, the [publication workflow](https://github.com/TawnyDogSoftware/jackrabbit-review/actions/workflows/sync-tawnydogstack.yml) proposes the skill and MIT license in a TawnyDogStack PR. The stack includes the version accepted through review. Make changes upstream, as the next sync replaces the mirrored directory.
+
+To use the latest public version independently, run `npx skills add TawnyDogSoftware/jackrabbit-review --skill jackrabbit-review`.

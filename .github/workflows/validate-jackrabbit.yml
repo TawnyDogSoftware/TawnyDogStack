@@ -1,0 +1,51 @@
+name: Validate Jackrabbit package
+
+on:
+  pull_request:
+    paths:
+      - 'skills/jackrabbit-review/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install YAML parser
+        run: "python3 -m pip install --only-binary=:all: PyYAML==6.0.3"
+      - name: Check the package without running imported scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import os
+          import subprocess
+          import yaml
+
+          root = Path("skills/jackrabbit-review")
+          if root.is_symlink() or any(p.is_symlink() for p in root.rglob("*")):
+              raise SystemExit("Unexpected symlink in Jackrabbit package")
+          entry = (root / "SKILL.md").read_text()
+          start, rest = entry.split("\n", 1)
+          header, body = rest.split("\n---\n", 1)
+          fields = yaml.safe_load(header)
+          if start != "---" or fields.get("name") != root.name or not fields.get("description") or not body.strip():
+              raise SystemExit("Invalid Jackrabbit skill entry point")
+          settings = yaml.safe_load((root / "jackrabbit-review-config.yaml").read_text())
+          if settings.get("make_pr_comments") is not False:
+              raise SystemExit("Review comments must be opt-in")
+          for name in ("LICENSE", "help.md", "prompts/merge.md", "prompts/verify.md",
+                       "scripts/prepare.sh", "scripts/verify-batches.sh"):
+              if not (root / name).read_text().strip():
+                  raise SystemExit(f"Empty package file: {name}")
+          for script in root.glob("scripts/*.sh"):
+              if not os.access(script, os.X_OK):
+                  raise SystemExit(f"Missing executable bit: {script}")
+              subprocess.run(["bash", "-n", str(script)], check=True)
+          PY
