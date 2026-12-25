@@ -1,0 +1,4 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Write a verified handoff for a teammate or a fresh agent"
+  default_prompt: "Use $handoff to document this workstream and prepare a continuation prompt for a fresh session."

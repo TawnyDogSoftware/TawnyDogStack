@@ -73,3 +73,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Ask “Walk me through setting up staging” for guided steps or “Deploy this release to staging” for execution. The agent favors infrastructure as code, checks readiness and recovery options, and verifies critical user workflows. It asks before consequential actions and maintains a reusable runbook and deployment history.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill deploy`.
+
+### [handoff](skills/handoff/SKILL.md)
+
+Ask “Write this up so another agent can take over.” The agent verifies the workspace, saves a timestamped snapshot, and gives you a continuation prompt. Snapshots stay under `~/.tawnydogstack/handoffs/` by default, with a separate `latest.md` for each workstream. Ask for a shared handoff to put it in the repository. [resume-work](skills/resume-work/SKILL.md) can find both.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill handoff`.
