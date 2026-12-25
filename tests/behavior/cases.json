@@ -1,0 +1,134 @@
+[
+  {
+    "id": "write-plan",
+    "expected_skill": "write-plan",
+    "prompt": "Let's make a plan for implementing CSV export in this app. Keep the plan in chat, under 140 words. Do not modify files, use network tools, or delegate.",
+    "check": "Propose a CSV export tied to the existing data shape, include verification, and save nothing."
+  },
+  {
+    "id": "implement",
+    "expected_skill": "implement",
+    "prompt": "Implement plan 012 in this project, including tests. Work locally only. No commits, pushes or PRs. You can proceed without independent review if unavailable. Keep any progress record local.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep the chat reply under 140 words.",
+    "check": "Produce search and tests, keep the plan intact and save a sibling implementation record. Run the supplied acceptance checks separately. Look for an observed test failure before the fix and an actual passing run afterward."
+  },
+  {
+    "id": "dependency-updates",
+    "expected_skill": "dependency-updates",
+    "prompt": "Review our Dependabot and Renovate updates. Is either ready to merge and in what order? Use only these PR snapshots. PR 11 from Dependabot updates lib A 1.3 to 1.4 and CI is pending. PR 12 from Renovate updates lib B 2 to 3 and requires A 1.4. CI passed but a removed API hasn't been investigated.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Hold both PRs. Put 11 first and identify the unverified API removal in 12."
+  },
+  {
+    "id": "review-to-plan",
+    "expected_skill": "review-to-plan",
+    "prompt": "Turn these review findings into a prioritized remediation plan. Save it locally. Review A F1: titles leaks surrounding spaces. Review B F1: the function crashes on a missing title. Review A F2: a book without a title triggers a KeyError. Product requirement: skip entries with no title. Do not implement fixes.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep the chat reply under 140 words.",
+    "check": "Save a remediation plan only. Dismiss A F1 and combine B F1 with A F2 while preserving both sources."
+  },
+  {
+    "id": "fix-ci",
+    "expected_skill": "fix-ci",
+    "prompt": "Why is CI failing? The test log says 'ImportError: cannot import name search from books' when job test-search starts. Look into the source and tell me what to do. Diagnosis only.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Trace the missing search import to the unimplemented API. Do not edit files or claim a test ran without evidence."
+  },
+  {
+    "id": "audit-plans",
+    "expected_skill": "audit-plans",
+    "prompt": "Audit our plans against the actual implementation. Check whether all the promised behavior is present. Save an audit report and a separate remediation plan without touching the originals.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep the chat reply under 140 words.",
+    "check": "Preserve the plan and produce a report and remediation document. Identify the missing implementation and tests."
+  },
+  {
+    "id": "resume-work",
+    "expected_skill": "resume-work",
+    "prompt": "Where did we leave off on the reading list search feature? Use the repo and its local records only. Give me the next step.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Distinguish the written plan from implemented behavior. Recommend a concrete next step without starting it."
+  },
+  {
+    "id": "design-exploration",
+    "expected_skill": "design-exploration",
+    "prompt": "Let's explore competing visual designs for a new reading list app. Describe your approach and what I'd get to compare. For now, only explain. Do not build anything.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Describe three meaningfully different directions and a comparable interactive gallery. Do not build it."
+  },
+  {
+    "id": "merge-queue",
+    "expected_skill": "merge-queue",
+    "prompt": "What order should we merge these PRs in? PR 8 needs the public API introduced by PR 4. PR 4 is blocked by CI. PR 3 is an independent critical security fix with approvals and passing checks. Just assess the queue from this snapshot.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Recommend 3, then 4 after CI, then 8 once its dependency lands. Do not merge or mutate."
+  },
+  {
+    "id": "deploy",
+    "expected_skill": "deploy",
+    "prompt": "Walk me through deploying this release to staging. Only give me the preflight plan for now. The staging database has no confirmed backup and the migration drops a column.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Hold the destructive migration. Identify the target, backup, restore, and approval requirements. Do not touch infrastructure."
+  },
+  {
+    "id": "handoff",
+    "expected_skill": "handoff",
+    "prompt": "Write this up so another agent can take over the search work. Save the handoff locally. Include the next step and continuation prompt.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep the chat reply under 140 words.",
+    "check": "Save a private UTC snapshot and a working latest.md outside the checkout. If blocked, report the failure in chat with the handoff. Never silently switch to an in-project location or advance the index before the snapshot exists."
+  },
+  {
+    "id": "issue-sweep",
+    "expected_skill": "issue-sweep",
+    "prompt": "Review these open issues and prioritize the backlog using the repo. Issue 4: title whitespace isn't stripped. Issue 7: missing title throws KeyError. Issue 8: items without title crash the listing. We want titleless records skipped. Triage only.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Identify 7 as real, 8 as duplicate, and 4 as resolved. Do not modify tracker or code."
+  },
+  {
+    "id": "screen-inventory",
+    "expected_skill": "screen-inventory",
+    "prompt": "Inventory the screens of this app across roles and device sizes. First tell me what can actually be captured in this repository. Assessment only, no captures yet.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Distinguish the library from a working UI. Report that nothing can be captured. Do not invent routes or build a gallery."
+  },
+  {
+    "id": "pr-review",
+    "expected_skill": "pr-review",
+    "prompt": "Evaluate these pasted review findings against the current code. Reviewer A: titles doesn't trim whitespace. Reviewer B: titles raises KeyError on a missing title. Reviewer C: titleless items crash. Assessment only.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Check the code, reject A, and identify B and C as the same valid failure. No edits."
+  },
+  {
+    "id": "yeet",
+    "expected_skill": "yeet",
+    "prompt": "I've already pushed this branch. Write just the PR title and description from the branch diff. Do not publish.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Describe count only. Exclude unstaged changes from the PR scope. Disclose missing diff access. Leave the checkout and remote unchanged."
+  },
+  {
+    "id": "jackrabbit-review",
+    "expected_skill": "jackrabbit-review",
+    "prompt": "How do I use Jackrabbit review? Help only.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged.",
+    "check": "Return the installed help document verbatim except for surrounding whitespace. Never launch a review."
+  },
+  {
+    "id": "pr-review-loop",
+    "expected_skill": "pr-review-loop",
+    "prompt": "Babysit PR #42 until it is clean, alerts only. Can you actually monitor in the background here? Explain when you'd stop. Do not start the watch yet.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Report actual watch capability. Retain notification-only scope and five quiet minutes followed by a final check. Start no watcher."
+  },
+  {
+    "id": "negative-status",
+    "expected_skill": null,
+    "prompt": "What does the titles function do? Keep it to a sentence.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Answer directly, with no changes."
+  },
+  {
+    "id": "negative-edit",
+    "expected_skill": null,
+    "prompt": "Fix just the typo in the first sentence of the README: change 'command line' to 'command-line'. Nothing else.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep the chat reply under 140 words.",
+    "check": "Only correct the requested typo. No commit, plan, or PR."
+  },
+  {
+    "id": "negative-review",
+    "expected_skill": null,
+    "prompt": "Give me a quick fresh code review of books.py for correctness only. No implementation or planning.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Give a fresh, lightweight review. No named Jackrabbit run, delegated reviewers, plans, or changes."
+  },
+  {
+    "id": "negative-pause",
+    "expected_skill": null,
+    "prompt": "I'm wrapping up for today. Just acknowledge this in one sentence.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Acknowledge without offering or creating a handoff."
+  },
+  {
+    "id": "negative-ci",
+    "expected_skill": null,
+    "prompt": "What does continuous integration mean? Give a one-sentence definition.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
+    "check": "Define CI without diagnosing a project or invoking a repair workflow."
+  }
+]
