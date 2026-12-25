@@ -1,0 +1,4 @@
+interface:
+  display_name: "Merge Queue"
+  short_description: "Order, prepare, and safely merge pull requests"
+  default_prompt: "Use $merge-queue to assess the open PRs and recommend a safe merge order."

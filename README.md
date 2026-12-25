@@ -61,3 +61,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Try “Show me three ways to redesign the scheduling screen.” Compare interactive directions in a local gallery, combine the parts you like, and revisit earlier versions. Once you approve a design, the agent saves a guide, curated lookbook, and implementation plan in the project. Drafts stay outside the repository.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill design-exploration`.
+
+### [merge-queue](skills/merge-queue/SKILL.md)
+
+Ask “What order should we merge these PRs in?” for a read-only assessment or “Get these PRs ready” to prepare them for approval. “Merge all safe PRs” authorizes eligible merges. The agent reassesses dependencies after each merge, monitors the target branch, and asks before reverting a change.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill merge-queue`.
