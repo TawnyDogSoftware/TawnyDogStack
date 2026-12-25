@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy"
+  short_description: "Plan, run, verify, and recover application deployments"
+  default_prompt: "Use $deploy to assess readiness and propose a rollout and recovery plan for the target environment."

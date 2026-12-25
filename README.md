@@ -67,3 +67,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Ask “What order should we merge these PRs in?” for a read-only assessment or “Get these PRs ready” to prepare them for approval. “Merge all safe PRs” authorizes eligible merges. The agent reassesses dependencies after each merge, monitors the target branch, and asks before reverting a change.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill merge-queue`.
+
+### [deploy](skills/deploy/SKILL.md)
+
+Ask “Walk me through setting up staging” for guided steps or “Deploy this release to staging” for execution. The agent favors infrastructure as code, checks readiness and recovery options, and verifies critical user workflows. It asks before consequential actions and maintains a reusable runbook and deployment history.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill deploy`.
