@@ -49,3 +49,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Try “Audit all our plans and tell me what's still missing before release.” The agent checks requirements against the code, tests, and available deployment evidence. It looks for gaps between plans, preserves the original documents, and saves a separate audit report and remediation plan.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill audit-plans`.
+
+### [resume-work](skills/resume-work/SKILL.md)
+
+Ask “Where did we leave off on staging?” for a recap or “Let's pick up the staging rollout” to continue. The agent checks handoffs, related conversations, Git history, PRs, and current changes before choosing the next step. It preserves unrelated edits and asks when several unfinished tasks fit the request.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill resume-work`.
