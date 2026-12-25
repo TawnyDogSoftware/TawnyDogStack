@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement"
+  short_description: "Build a plan or feature through a verified pull request"
+  default_prompt: "Use $implement to build the agreed plan test-first, open the PR, and address CI and review feedback until it is ready for human review."

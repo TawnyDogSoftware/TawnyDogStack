@@ -26,6 +26,14 @@ Try “Let's make a plan for adding organization support.” The agent checks th
 
 You can also invoke the skill directly with `$write-plan` in Codex or `/write-plan` in Claude Code.
 
+### [implement](skills/implement/SKILL.md)
+
+Try “Implement plan 012” or “Build the organization management feature.” The agent works test-first, coordinates independent reviews, and follows CI and feedback until the PR is ready for human review. Specify “local only” to stop before publication. Merging requires separate authorization.
+
+Progress lives beside the original plan in a separate [implementation record](skills/implement/assets/implementation-record.md) that [resume-work](skills/resume-work/SKILL.md) and [audit-plans](skills/audit-plans/SKILL.md) can use.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill implement`.
+
 ### [dependency-updates](skills/dependency-updates/SKILL.md)
 
 Try “Review the Renovate PRs” for an assessment or “Take care of dependency updates” to prepare fixes and approve the merge order yourself. “Merge all safe Dependabot updates” authorizes the agent to merge verified updates in sequence. It flags changes that need a product or architecture decision and reports any gaps in local testing.

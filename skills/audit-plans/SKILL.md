@@ -16,6 +16,8 @@ Make it possible to trace every completion claim and proposed fix back to a requ
 
 Ask a short question when conflicting or incomplete evidence leaves a consequential choice about intended behavior. Give a recommendation and continue unaffected work. Keep unresolved choices visible.
 
+Check companion `<plan-stem>.implementation.md` records for decisions, deviations, verification results, and PRs. Treat them as supporting evidence. Verify their claims against the requested revision and exclude them from the count of original plans.
+
 ## Verify the work
 
 Group related plans by feature and dependency. When parallel work would help and delegation is available and authorized, assign independent groups to subagents. Give each the same target revision, relevant IDs, and evidence expectations. Ask them to return findings and verification results without editing plans or implementing fixes. Respect any specified agent, model, or harness preferences.
