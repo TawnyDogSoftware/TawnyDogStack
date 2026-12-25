@@ -79,3 +79,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Ask “Write this up so another agent can take over.” The agent verifies the workspace, saves a timestamped snapshot, and gives you a continuation prompt. Snapshots stay under `~/.tawnydogstack/handoffs/` by default, with a separate `latest.md` for each workstream. Ask for a shared handoff to put it in the repository. [resume-work](skills/resume-work/SKILL.md) can find both.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill handoff`.
+
+### [issue-sweep](skills/issue-sweep/SKILL.md)
+
+Ask “Review our open issues” for a prioritized assessment or “Fix the high-priority bugs” to prepare PRs, verify CI, and address review feedback. Independent fixes can proceed in parallel. Merging PRs and closing issues each require explicit authorization.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill issue-sweep`.

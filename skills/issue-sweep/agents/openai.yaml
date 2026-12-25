@@ -1,0 +1,4 @@
+interface:
+  display_name: "Issue Sweep"
+  short_description: "Triage a backlog and take requested fixes through CI"
+  default_prompt: "Use $issue-sweep to check the open issues against the current code and prioritize actionable fixes."
