@@ -91,3 +91,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Try “Capture all screens across roles and devices.” The agent compares source routes with the running application, records visible problems, and builds a searchable gallery, coverage report, and JSON manifest. The bundled Python 3 builder works offline. Timestamped inventories under `~/.tawnydogstack/screen-inventories/` can be reused by [design-exploration](skills/design-exploration/SKILL.md).
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill screen-inventory`.
+
+### [pr-review](skills/pr-review/SKILL.md)
+
+Ask “Evaluate these findings” for a read-only assessment, “Fix this pasted review” for local changes, or “Address the comments on PR #42” for fixes, replies, and follow-up through CI and new reviews. The full PR workflow tracks deferred findings in issues and requires three clean checks two minutes apart.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill pr-review`.
