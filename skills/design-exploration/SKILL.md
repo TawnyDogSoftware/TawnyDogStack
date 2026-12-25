@@ -10,7 +10,7 @@ Help the user choose by trying real alternatives. Scale the exercise to the deci
 ## Establish the baseline
 
 - Identify the audience, task, platform, constraints, and what the user wants to improve. Use existing context first. Ask brief questions only when an answer would materially change the options.
-- For an existing product, inspect its UI, navigation, components, and design guidance. Capture the relevant current views where practical. Distinguish an observed baseline from a reconstruction and disclose any gaps. For a new product, establish the target workflow and content.
+- For an existing product, inspect its UI, navigation, components, and design guidance. Check for a matching screen inventory in the supplied location or `~/.tawnydogstack/screen-inventories/<project>/`. Verify the manifest revision, scope, roles, and states before reusing captures. Capture missing or outdated views where practical. Distinguish an observed baseline from a reconstruction and disclose any gaps. For a new product, establish the target workflow and content.
 - Compare user references, relevant products, industry conventions, and specialized resources such as Mobbin when available. Link useful sources and explain which patterns fit the task. Develop original designs. Keep private screenshots and product data local unless sharing is authorized.
 - Pick a representative task and a shared set of realistic, fictional examples. Include a demanding case such as long labels, a full schedule, or a narrow screen when it will expose trade-offs.
 

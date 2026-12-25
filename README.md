@@ -85,3 +85,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Ask “Review our open issues” for a prioritized assessment or “Fix the high-priority bugs” to prepare PRs, verify CI, and address review feedback. Independent fixes can proceed in parallel. Merging PRs and closing issues each require explicit authorization.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill issue-sweep`.
+
+### [screen-inventory](skills/screen-inventory/SKILL.md)
+
+Try “Capture all screens across roles and devices.” The agent compares source routes with the running application, records visible problems, and builds a searchable gallery, coverage report, and JSON manifest. The bundled Python 3 builder works offline. Timestamped inventories under `~/.tawnydogstack/screen-inventories/` can be reused by [design-exploration](skills/design-exploration/SKILL.md).
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill screen-inventory`.

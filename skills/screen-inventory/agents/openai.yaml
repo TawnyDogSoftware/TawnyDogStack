@@ -1,0 +1,4 @@
+interface:
+  display_name: "Screen Inventory"
+  short_description: "Capture and compare screens across roles, states, and devices"
+  default_prompt: "Use $screen-inventory to catalog the app’s screens and build a searchable gallery and coverage report."

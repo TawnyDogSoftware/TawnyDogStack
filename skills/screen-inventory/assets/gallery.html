@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Screen inventory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#152c3c;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1640px;margin:auto;padding:clamp(16px,4vw,58px)}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em}
+h2{font-size:18px}
+small{color:#476375;font-size:13px}
+a{color:#095c60}
+.tools,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav{justify-content:space-between;margin:20px 0 12px}
+.tools{margin-top:22px}
+button,select,input{border:1px solid #c0cdd5;border-radius:6px;padding:8px 12px;background:white;color:inherit;font:inherit;max-width:100%}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e0f4ef;border-color:#16736a}
+button:disabled{opacity:.5;cursor:default}
+input{flex:1 1 180px;min-width:0}
+select{flex:1 1 115px;min-width:0}
+#compare{background:#095c60;color:white}
+#grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,335px),1fr))}
+article{background:white;border:1px solid #d5dfe5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{width:100%;height:285px;border:none;background:#e5eaef;padding:12px;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.info{padding:16px;display:grid;gap:6px}
+footer{padding:0 16px 16px;margin-top:auto}
+footer button{font-size:13px;padding:6px 10px}
+.warning{color:#8c4311;background:#fff1db;padding:8px;border-radius:6px}
+dialog{border:none;border-radius:10px;width:96vw;max-width:96vw;max-height:96vh;padding:16px}
+dialog::backdrop{background:#102b3de0}
+#panes{display:flex;gap:16px;overflow:auto}
+#panes section{flex:1 0 min(100%,330px);min-width:0}
+#panes div{overflow:auto;background:#eef1f5;height:70vh}
+#panes img{display:block;margin:auto;max-width:none}
+#panes img.fit{width:100%;height:100%;object-fit:contain}
+dialog footer{padding:8px 0}
+</style>
+<main>
+<small>SCREEN INVENTORY</small>
+<h1 id="project"></h1>
+<p id="scope"></p>
+<small id="revision"></small>
+<div class="tools" id="filters"><input type="search" id="search" placeholder="Search screens" aria-label="Search screens"></div>
+<nav>
+<div class="tools" style="margin:0"><button id="reset">Reset filters</button><span aria-live="polite" id="count"></span></div>
+<div class="tools" style="margin:0"><a href="coverage.md">Coverage</a><a href="manifest.json">Manifest</a>
+<button id="clear" hidden>Clear selection</button><button id="compare" disabled>Compare (0/2)</button></div>
+</nav>
+<div id="grid"></div>
+</main>
+<dialog aria-label="Screen viewer">
+<form method="dialog"><button>Close</button></form>
+<div id="panes"></div>
+</dialog>
+<script type="application/json" id="data">__INVENTORY__</script>
+<script>
+const get = id => document.getElementById(id);
+const data = JSON.parse(get('data').textContent);
+const modal = document.querySelector('dialog');
+const picked = new Set();
+const filters = new Map();
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+function action(parent, text, handler, label) {
+  const el = add(parent, 'button', text);
+  el.onclick = handler;
+  if (label) el.setAttribute('aria-label', label);
+  return el;
+}
+for (const key of ['project','scope','revision']) get(key).textContent = data[key];
+document.title = data.project + ' · Screen inventory';
+const values = (v,k) => [].concat(v[k]);
+for (const key of ['feature','route','roles','device','state','status']) {
+  const el = add(get('filters'), 'select');
+  el.setAttribute('aria-label', key);
+  el.add(new Option('All ' + ({roles:'roles',status:'statuses'}[key] || key + 's'), ''));
+  const options = new Set(data.views.flatMap(v => values(v,key)));
+  for (const label of [...options].sort()) el.add(new Option(label,label));
+  el.onchange = render;
+  filters.set(key, el);
+}
+function caption(v) {
+  return [v.device, v.viewport, v.orientation, v.roles.join(', ')].join(' · ');
+}
+function view(screens) {
+  get('panes').replaceChildren();
+  for (const v of screens) {
+    const pane = add(get('panes'), 'section');
+    add(pane,'h2',v.feature + ' / ' + v.state);
+    add(pane,'p',caption(v));
+    const bar = add(pane,'footer');
+    const img = add(add(pane,'div'),'img',null,'fit');
+    img.src = v.image;
+    img.alt = v.id;
+    let scale = 1;
+    function zoom(factor) {
+      scale = Math.max(.25,Math.min(4,factor));
+      img.className = '';
+      img.style.width = (img.naturalWidth * scale) + 'px';
+    }
+    action(bar,'Fit',()=>{ img.style.width=''; img.className='fit'; });
+    action(bar,'−',()=>zoom(scale / 1.25),'Zoom out');
+    action(bar,'100%',()=>zoom(1));
+    action(bar,'+',()=>zoom(scale * 1.25),'Zoom in');
+    if (v.full) action(bar,'Full page',e=>{
+      const full = img.getAttribute('src') === v.image;
+      img.src = full ? v.full : v.image;
+      img.style.width = ''; img.className='fit'; scale=1;
+      e.currentTarget.textContent = full ? 'Viewport' : 'Full page';
+    });
+  }
+  modal.showModal();
+}
+function reset(route='') {
+  get('search').value = '';
+  for (const [key,el] of filters) el.value = key === 'route' ? route : '';
+  render();
+}
+function render() {
+  const query = get('search').value.trim().toLowerCase();
+  const visible = data.views.filter(v =>
+    Object.values(v).flat().join(' ').toLowerCase().includes(query) &&
+    [...filters].every(([k,el])=>!el.value || values(v,k).includes(el.value)));
+  get('count').textContent = visible.length + ' of ' + data.views.length + ' views';
+  get('compare').disabled = picked.size !== 2;
+  get('compare').textContent = 'Compare (' + picked.size + '/2)';
+  get('clear').hidden = !picked.size;
+  get('grid').replaceChildren();
+  for (const v of visible) {
+    const card = add(get('grid'),'article');
+    if (v.image) {
+      const thumb = action(card,'',()=>view([v]),'View ' + v.id);
+      thumb.className = 'thumb';
+      const img = add(thumb,'img');
+      img.loading = 'lazy'; img.alt = v.id; img.src = v.image;
+    }
+    const info = add(card,'div',null,'info');
+    add(info,'small',v.route + ' · ' + v.status);
+    add(info,'h2',v.feature + ' / ' + v.state);
+    add(info,'p',caption(v));
+    if (v.roles.length > 1) add(info,'small','Shared view across ' + v.roles.length + ' roles');
+    if (v.steps) add(info,'small',v.steps);
+    if (v.reason) add(info,'p',v.reason,'warning');
+    for (const finding of v.findings || []) add(info,'p',finding,'warning');
+    const bar = add(card,'footer');
+    action(bar,'Same route',()=>reset(v.route));
+    if (v.image) {
+      const select = action(bar,picked.has(v)?'Selected':'Select',()=>{
+        if (picked.has(v)) picked.delete(v); else picked.add(v);
+        render();
+      });
+      select.disabled = picked.size === 2 && !picked.has(v);
+      select.setAttribute('aria-pressed',picked.has(v));
+    }
+  }
+}
+get('search').oninput = render;
+get('reset').onclick = ()=>reset();
+get('clear').onclick = ()=>{picked.clear();render();};
+get('compare').onclick = ()=>view(picked);
+render();
+</script>
+</html>
