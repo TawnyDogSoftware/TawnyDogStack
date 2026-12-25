@@ -129,3 +129,13 @@ Ask “Babysit this PR until it's clean” to fix CI and feedback as they arrive
 Availability depends on the host's wake-up and timing capabilities. The [companion interface](skills/pr-review-loop/references/companion.md) is a design for future development. No background service is installed.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill pr-review-loop`.
+
+## FAQ
+
+### Are these skills good?
+
+Yes.
+
+### Do I need to do anything special when installing them?
+
+These skills are really designed for adding to a clean install of an agent. I'd suggest asking your agent to archive your existing skills in a way that makes them easy to restore as needed, and the installing these skills to try. (I generally recommend clearing out your skills with every major and many minor AI model releases.)
