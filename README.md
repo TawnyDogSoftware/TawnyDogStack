@@ -97,3 +97,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Ask “Evaluate these findings” for a read-only assessment, “Fix this pasted review” for local changes, or “Address the comments on PR #42” for fixes, replies, and follow-up through CI and new reviews. The full PR workflow tracks deferred findings in issues and requires three clean checks two minutes apart.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill pr-review`.
+
+### [yeet](skills/yeet/SKILL.md)
+
+“Yeet it” reviews, commits, and pushes the intended changes, then opens or updates a PR. On the default branch, it creates a feature branch first. Say “I've already pushed. Create a PR” to leave local work untouched and describe the entire published branch.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill yeet`.
