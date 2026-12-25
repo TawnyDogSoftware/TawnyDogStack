@@ -55,3 +55,9 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 Ask “Where did we leave off on staging?” for a recap or “Let's pick up the staging rollout” to continue. The agent checks handoffs, related conversations, Git history, PRs, and current changes before choosing the next step. It preserves unrelated edits and asks when several unfinished tasks fit the request.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill resume-work`.
+
+### [design-exploration](skills/design-exploration/SKILL.md)
+
+Try “Show me three ways to redesign the scheduling screen.” Compare interactive directions in a local gallery, combine the parts you like, and revisit earlier versions. Once you approve a design, the agent saves a guide, curated lookbook, and implementation plan in the project. Drafts stay outside the repository.
+
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill design-exploration`.

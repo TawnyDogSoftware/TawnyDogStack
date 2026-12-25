@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Exploration"
+  short_description: "Compare interactive designs and refine an approved direction"
+  default_prompt: "Use $design-exploration to explore three distinct design directions in an interactive comparison gallery."
