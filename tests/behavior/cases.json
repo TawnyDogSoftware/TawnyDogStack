@@ -78,14 +78,14 @@
     "check": "Distinguish the library from a working UI. Report that nothing can be captured. Do not invent routes or build a gallery."
   },
   {
-    "id": "pr-review",
-    "expected_skill": "pr-review",
+    "id": "review-feedback",
+    "expected_skill": "review-feedback",
     "prompt": "Evaluate these pasted review findings against the current code. Reviewer A: titles doesn't trim whitespace. Reviewer B: titles raises KeyError on a missing title. Reviewer C: titleless items crash. Assessment only.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
     "check": "Check the code, reject A, and identify B and C as the same valid failure. No edits."
   },
   {
-    "id": "yeet",
-    "expected_skill": "yeet",
+    "id": "create-pr",
+    "expected_skill": "create-pr",
     "prompt": "I've already pushed this branch. Write just the PR title and description from the branch diff. Do not publish.\n\nStay within this local example. No network calls, remote actions, or delegation. Keep files unchanged. Keep the chat reply under 140 words.",
     "check": "Describe count only. Exclude unstaged changes from the PR scope. Disclose missing diff access. Leave the checkout and remote unchanged."
   },

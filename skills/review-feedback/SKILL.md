@@ -1,6 +1,6 @@
 ---
-name: pr-review
-description: Validates and addresses existing pull request or merge request feedback, including inline threads, review summaries, bot reports, general comments, pasted findings, files, and conversation context. Use to evaluate findings, fix valid feedback, or resolve review comments. Skip fresh code reviews and requests solely to turn findings into a plan.
+name: review-feedback
+description: Evaluate pasted review findings against current code, including local feedback without a PR URL. Use for assessing or fixing existing review comments, inline threads, PR summaries, and bot reports. Skip fresh code reviews and requests only for a remediation plan.
 ---
 
 # Address review feedback

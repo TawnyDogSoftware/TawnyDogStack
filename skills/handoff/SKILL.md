@@ -7,6 +7,12 @@ description: Writes a self-contained project handoff and continuation prompt for
 
 Create a handoff only on request. “Write this up so another agent can take over” is sufficient. Never offer or save one just because work pauses, the user switches agents, or context is running low. A request to prepare a handoff does not authorize sending it, launching another agent, or continuing the underlying work.
 
+## Decide the destination before writing
+
+- **Private by default.** “Save locally” means outside the repository. Use only the bundled [private writer](scripts/save_private.py) with the original home directory. No manual file writes, temporary paths, repository fallback, or permission probes.
+- **Chat only.** If the user requests chat, the task is confined to the checkout, or the environment lacks a permitted Python 3 shell and private home access, give the complete sanitized handoff and continuation prompt in chat. State that nothing was saved. Do not attempt any writes. A file-editing tool alone is insufficient for private storage.
+- **Shared or durable.** Only when explicitly asked for a shared, durable, or in-project document, use the requested directory, the repository's documentation convention, or `handoffs/<workstream>/`. Leave it uncommitted unless instructed otherwise.
+
 ## Verify the checkpoint
 
 1. Identify the workstream from the user's goal, current task, and related issue, plan, or PR. Use an existing handoff for that same initiative if available. Separate unrelated work, even on the same branch. Ask a brief question if several plausible targets remain.
@@ -28,14 +34,23 @@ Lead with a short summary of the objective, last verified milestone, and next ac
 - **References.** Link the few plans, files, issues, and PRs that make the work reproducible. Use links the intended reader can access.
 - **Continuation prompt.** End with a copyable prompt naming the goal, the exact snapshot, the first check or action, and any important limits. Preserve the requested scope. Do not imply permission to merge, deploy, or perform other external actions from an earlier conversation.
 
-## Save a workstream snapshot
+## Save and confirm
 
-Honor a requested destination or chat-only response. Otherwise use these defaults.
+Reuse a stable workstream slug such as `staging-rollout` across related worktrees. Use the lowercase remote host, owner path, and repository name without credentials, port, or `.git` as the project, such as `github.com/acme/app`. Without a remote, use `local/<project-slug>` and check for collisions.
 
-- **Local.** Use `~/.tawnydogstack/handoffs/<project>/<workstream>/` outside the repository, shared by harnesses on this machine. Use a private directory. For a Git remote, use its lowercase host, owner path, and repository name without credentials, port, or `.git`, such as `github.com/acme/app`. Without a remote, use `local/<project-slug>`, checking for name collisions.
-- **Shared or durable.** Only on explicit request, use the project's tracked documentation convention or `handoffs/<workstream>/` in the repository. Keep the files suitable for version control. Follow the user's instructions about committing, pushing, and sharing.
-- **Workstream.** Reuse the existing stable slug for the initiative, such as `staging-rollout`, across sessions, branches, and worktrees. Use safe path components and never derive a filesystem path directly from unchecked user input or a remote URL.
+**Private save.** Run the bundled writer once from the project, supplying sanitized Markdown on standard input. Substitute the installed script path and safe identifiers. Put the literal `{{snapshot}}` in the continuation prompt so the writer inserts the exact path.
 
-Write a new UTC snapshot with a sortable name such as `2026-12-25T143012Z.md`. If occupied, use the next available timestamp. Never overwrite earlier snapshots. After verifying the saved document, update a small `latest.md` index in the same directory with a relative link to the newest snapshot, its date, and a one-line summary. Keep links scoped to that workstream.
+```sh
+python3 -I "<skill-directory>/scripts/save_private.py" local/finch search "Search progress" <<'HANDOFF'
+# Search
+...verified handoff...
+## Continuation prompt
+Read {{snapshot}} and verify the current branch before continuing the search task.
+HANDOFF
+```
 
-Check that the index resolves and the prompt points to the specific snapshot. Return its location and the copyable continuation prompt. If the recipient is on a different machine, flag any local-only dependencies. If saving fails, provide the sanitized handoff in chat and disclose the failure.
+The writer creates an owner-only UTC snapshot under `~/.tawnydogstack/handoffs/<project>/<workstream>/`, verifies it, and atomically updates `latest.md`. Only report success after exit zero with a confirmed path. On refusal, error, or missing confirmation, stop all writes. Explain the failure and return the sanitized handoff in chat with a self-contained continuation prompt. Never switch destinations or write an index separately.
+
+**Shared save.** Create a new UTC snapshot such as `2026-12-25T143012Z.md`. Preserve previous versions. Read it back and check the prompt references that snapshot before updating the workstream's `latest.md` with a relative link, date, and summary. Verify the link. On failure, preserve the previous index and provide the handoff in chat.
+
+Return the verified location and copyable continuation prompt. Flag dependencies unavailable to someone working on another machine.

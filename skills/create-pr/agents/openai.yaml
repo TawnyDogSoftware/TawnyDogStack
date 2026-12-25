@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create PR"
+  short_description: "Draft PR titles and descriptions, or publish a branch"
+  default_prompt: "Use $create-pr to review my changes, commit and push them, and open or update the pull request."

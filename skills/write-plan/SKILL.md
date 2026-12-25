@@ -1,6 +1,6 @@
 ---
 name: write-plan
-description: Writes implementation plans for features, refactors, and architectural changes. Use when the user asks to plan, scope, or design a change, or describes a substantial feature they want without asking to build it yet. Skip direct implementation, ordinary bug fixes, and questions about how existing code works unless the user also requests planning.
+description: Use for requests to make a plan, including brief implementation plans in chat, written plans, and planning interviews. Also use for a substantial feature idea when the user has not asked to build it yet. Skip direct implementation, routine fixes, and explanations of existing code.
 ---
 
 # Write an implementation plan
@@ -15,7 +15,7 @@ Aim for a shared understanding and a plan a fresh agent can execute without this
 
 ## Research and interview
 
-1. Identify the desired outcome, who benefits, and the constraints already given. Inspect relevant repository guidance, previous plans, code paths, tests, and dependencies. Check what actually exists before relying on documentation.
+1. Identify the desired outcome, who benefits, and the constraints already given. Inspect relevant repository guidance, previous plans, code paths, tests, and dependencies. Check what actually exists before relying on documentation. For data contracts, identify fields confirmed by the current model and the request. Limit the plan to those fields. Never assume extra attributes or expose arbitrary keys by default. Treat broader data access as a separate decision.
 2. Research straightforward questions directly. Where scope, uncertainty, or complexity warrants parallel investigation and delegation is available, assign distinct research questions to subagents. Own the interview and reconcile their evidence yourself. Keep this research separate from independent review of the plan.
 3. Ask only about unresolved decisions that matter. Investigate the implications of each answer before deciding what to ask next. Ask a consequential question on its own. Group small, related questions when they are independent.
 4. Stop interviewing once you understand the intended behavior, scope, constraints, and success criteria well enough to write the plan. Zero questions is fine.
@@ -33,7 +33,7 @@ Follow the repository's conventions and the user's requested format. Include the
 - **Outcome and scope.** Describe the observable result, requirements, constraints, and exclusions.
 - **Decisions.** Record material choices, their rationale, and reversible assumptions. Mark unknowns and explain how to resolve them. Never silently settle a consequential open question.
 - **Work sequence.** Identify affected components, changes, dependencies, and safe opportunities for parallel work. Specify the boundaries between phases and what each phase delivers.
-- **Verification.** Tie each requirement to observable acceptance criteria. Name the tests, failure cases, and appropriate checks. Use actual repository commands when known. Distinguish proposed checks from checks already run.
+- **Verification.** Tie each requirement to observable acceptance criteria. Name the tests, failure cases, and appropriate checks. Use actual repository commands when known. Label proposed checks as future work and describe the expected result. Only report a pass for checks actually run.
 - **Rollout.** Cover compatibility, migration order, operational impact, and recovery when applicable.
 
 Add detailed interfaces, pseudocode, migration steps, or individual test cases only where they resolve significant ambiguity or risk. Avoid speculative implementation detail.

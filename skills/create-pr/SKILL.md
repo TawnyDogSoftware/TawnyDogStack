@@ -1,11 +1,21 @@
 ---
-name: yeet
-description: Reviews, commits, and pushes task changes and opens or updates a pull request. Use for “yeet it”, requests to publish a branch for review, and requests to create a PR from an already pushed branch. Respect explicit commit-only, push-only, and PR-only scope. Skip merging, managing review feedback, and requests solely to review code.
+name: create-pr
+description: Write or draft a PR title and description from the branch diff, even when the user wants text only. Create or update a pull request from an already pushed branch, or review, commit, push, and open a PR for “yeet it”. Use for PR drafts, descriptions, and publication. Skip review feedback and merging.
 ---
 
-# Yeet
+# Create a pull request
 
-By default, take the intended changes through review, verification, commit, push, and PR creation or update. Stop at the PR unless the user requests further work.
+Choose the requested outcome first. Drafting text never authorizes publication. “Yeet it” and a bare invocation of this skill request the full workflow. Stop at the PR unless the user requests further work.
+
+## Establish what can be verified
+
+For every draft or dry run, check your tools first. Without a shell, a forge diff, or a supplied patch, state that you cannot verify the branch diff. Use a short read-only inspection of the available context for a **provisional** draft, or ask for the diff if needed. Do not dig through raw Git objects, guess changed files or tests from the working tree, or claim they were verified. Stop before any mutation.
+
+## Title and description only
+
+For a PR draft in chat, keep the checkout, staging area, branches, and remote unchanged. Do not run the publishing steps. Inspect the complete committed comparison using the intended base and head, such as `git diff main...HEAD`, or a supplied or authorized forge diff. For an already pushed branch, use the published revision when known. Exclude unrelated working changes and distinguish a local comparison from a verified remote comparison.
+
+Label partial evidence explicitly. Commit subjects and reflogs can help summarize intent, but cannot verify the diff. Follow the title and description guidelines below, then stop.
 
 ## Match the request
 
@@ -24,7 +34,7 @@ Honor narrower instructions throughout. A request to open a PR for an existing b
 
 1. Inspect repository guidance, `git status --short --branch`, staged and unstaged diffs, untracked files, recent commit conventions, remotes, and tracking state. Identify the correct repository and remote, including forks. Determine the default branch from the remote. Respect a specified target, existing PR base, or established stack parent.
 2. Look up an open PR for the source repository and branch against the intended target. Reuse it. Clarify competing targets or PRs when the choice is ambiguous.
-3. For a default yeet on the repository's default branch, create a descriptively named feature branch following local conventions before committing. Preserve existing edits and intended local commits. Inspect any divergence from the remote base before publishing. Never reset the user's branch or rewrite history to clean it up.
+3. For the full workflow on the repository's default branch, create a descriptively named feature branch following local conventions before committing. Preserve existing edits and intended local commits. Inspect any divergence from the remote base before publishing. Never reset the user's branch or rewrite history to clean it up.
 4. Include changes belonging to the task regardless of authorship. Inspect existing staging before adding anything. Select paths or individual hunks when files contain mixed work. Preserve unrelated staged and unstaged changes, including unrelated hunks in the same file. If separation is uncertain, ask one focused question. Exclude secrets and unintended generated artifacts.
 5. Account for already committed work that would travel with the branch. If unrelated commits would be published, isolate the intended changes safely or clarify scope before pushing. A clean working tree can still have outgoing commits or need a PR.
 

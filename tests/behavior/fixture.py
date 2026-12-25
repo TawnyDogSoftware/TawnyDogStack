@@ -46,7 +46,7 @@ def prepare(parent, case, standalone=False):
     git("init", "-q", "--bare", "-b", "main", "../origin.git")
     git("remote", "add", "origin", "../origin.git")
     git("push", "-q", "origin", "main", "feature/search")
-    if case == "yeet":
+    if case == "create-pr":
         source += "\n\ndef count(items):\n    return len(items)\n"
         (root / "books.py").write_text(source)
         git("commit", "-qam", "Add count helper")

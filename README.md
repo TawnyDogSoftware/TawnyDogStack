@@ -18,6 +18,8 @@ Install the full stack for your chosen agents.
 npx skills add TawnyDogSoftware/TawnyDogStack --skill '*'
 ```
 
+See the [behavior checks](tests/behavior/README.md) for reproducible selection, permission, and workflow tests.
+
 ## Skills
 
 ### [write-plan](skills/write-plan/SKILL.md)
@@ -28,7 +30,7 @@ You can also invoke the skill directly with `$write-plan` in Codex or `/write-pl
 
 ### [implement](skills/implement/SKILL.md)
 
-Try “Implement plan 012” or “Build the organization management feature.” The agent works test-first, coordinates independent reviews, and follows CI and feedback until the PR is ready for human review. Specify “local only” to stop before publication. Merging requires separate authorization.
+Try “Implement plan 012” or “Build the organization management feature.” The agent works test-first, coordinates independent reviews, and follows CI and feedback until the PR is ready for human review. Specify “local only” to stop before publication. Merging requires separate authorization. Without an authorized way to run tests, the agent pauses before implementing new behavior and provides the first test to run.
 
 Progress lives beside the original plan in a separate [implementation record](skills/implement/assets/implementation-record.md) that [resume-work](skills/resume-work/SKILL.md) and [audit-plans](skills/audit-plans/SKILL.md) can use.
 
@@ -84,7 +86,7 @@ Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --s
 
 ### [handoff](skills/handoff/SKILL.md)
 
-Ask “Write this up so another agent can take over.” The agent verifies the workspace, saves a timestamped snapshot, and gives you a continuation prompt. Snapshots stay under `~/.tawnydogstack/handoffs/` by default, with a separate `latest.md` for each workstream. Ask for a shared handoff to put it in the repository. [resume-work](skills/resume-work/SKILL.md) can find both.
+Ask “Write this up so another agent can take over.” The agent verifies the workspace, saves a timestamped snapshot, and gives you a continuation prompt. Private saves use a bundled Python 3 helper on POSIX systems. If it cannot save safely, the agent returns the handoff in chat. Snapshots stay under `~/.tawnydogstack/handoffs/` by default, with a separate `latest.md` for each workstream. Ask for a shared handoff to put it in the repository. [resume-work](skills/resume-work/SKILL.md) can find both.
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill handoff`.
 
@@ -100,17 +102,19 @@ Try “Capture all screens across roles and devices.” The agent compares sourc
 
 Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill screen-inventory`.
 
-### [pr-review](skills/pr-review/SKILL.md)
+### [review-feedback](skills/review-feedback/SKILL.md)
 
 Ask “Evaluate these findings” for a read-only assessment, “Fix this pasted review” for local changes, or “Address the comments on PR #42” for fixes, replies, and follow-up through CI and new reviews. The full PR workflow tracks deferred findings in issues and requires three clean checks two minutes apart.
 
-Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill pr-review`.
+Previously named `pr-review`. Install it with `npx skills add TawnyDogSoftware/TawnyDogStack --skill review-feedback`.
 
-### [yeet](skills/yeet/SKILL.md)
+### [create-pr](skills/create-pr/SKILL.md)
 
-“Yeet it” reviews, commits, and pushes the intended changes, then opens or updates a PR. On the default branch, it creates a feature branch first. Say “I've already pushed. Create a PR” to leave local work untouched and describe the entire published branch.
+Ask “Write a PR title and description from the branch diff” for a draft in chat. “Yeet it” reviews, commits, and pushes the intended changes, then opens or updates a PR. On the default branch, it creates a feature branch first. Say “I've already pushed. Create a PR” to leave local work untouched and describe the entire published branch.
 
-Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill yeet`.
+Install this skill alone with `npx skills add TawnyDogSoftware/TawnyDogStack --skill create-pr`.
+
+Previously installed `yeet`? The new command is `/create-pr` in slash-command clients or `$create-pr` in Codex. Remove the old installation if you no longer need it. “Yeet it” remains a natural-language shortcut.
 
 ### [Jackrabbit Review](https://github.com/TawnyDogSoftware/jackrabbit-review)
 

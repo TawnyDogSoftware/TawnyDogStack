@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Feedback"
+  short_description: "Verify review feedback, fix valid findings, and track deferrals"
+  default_prompt: "Use $review-feedback to assess the existing feedback on this PR and explain which findings still apply."

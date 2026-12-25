@@ -1,11 +1,15 @@
 ---
 name: pr-review-loop
-description: Starts, inspects, resumes, or stops persistent monitoring of one or more pull requests. Use when explicitly asked to babysit PRs, watch checks or reviews, fix issues as they arrive, or notify the user about changes. Skip one-time reviews, ordinary PR creation, and single CI repairs unless ongoing monitoring is requested.
+description: Use for PR monitoring, babysitting a PR, or requests for alerts about checks and reviews. Covers capability and stop-condition questions before starting a watch, notification-only mode, and ongoing remediation. Skip one-time reviews and individual CI repairs.
 ---
 
 # Monitor pull requests
 
 Start only on a direct request, including natural language. Use the host's native monitoring and wake-up tools. A skill file cannot keep a process alive. Never start a watch while explaining, testing, installing, or inspecting the skill.
+
+## Explain before starting
+
+When asked how watching works, give the actual capability and requested stop condition without starting anything. Alerts only means no fixes, reruns, replies, resolutions, pushes, or reviewer requests. “Until clean” requires five continuously observed quiet minutes after all checks and expected reviews finish with no remaining actionable feedback or blockers, then a fresh check of the same head. A new push, failure, or pending check **resets the timer and keeps the watch active**. Explain reset events separately from stop conditions. Disclose any missing event or timing capability. Do not promise a watch on a host that cannot wake you.
 
 ## Set the contract
 
@@ -41,7 +45,7 @@ Use the host's durable task state when available. Record each PR's scope, owner,
 
 ## Handle one event at a time per PR
 
-For notification-only watches, report matching changes and skip all remediation. Otherwise reuse the relevant procedures from `fix-ci` and `pr-review` when installed. The loop owns monitoring, publication coordination, and completion. Do not start nested loops or apply the standalone three-poll rule.
+For notification-only watches, report matching changes and skip all remediation. Otherwise reuse the relevant procedures from `fix-ci` and `review-feedback` when installed. The loop owns monitoring, publication coordination, and completion. Do not start nested loops or apply the standalone three-poll rule.
 
 1. Prioritize failed current-head CI. Inspect logs, reproduce where feasible, fix the cause, and verify it. Address confirmed flaky tests. Pending checks alone need no repair.
 2. Validate actionable feedback from threads, summaries, general comments, and reports against the current code. Deduplicate findings. Fix valid issues, verify corrections, and track valid deferrals in linked issues. Keep blockers open. Queue replies for findings awaiting publication.

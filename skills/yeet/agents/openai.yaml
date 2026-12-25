@@ -1,4 +1,0 @@
-interface:
-  display_name: "Yeet"
-  short_description: "Review, commit, push, and open or update a pull request"
-  default_prompt: "Use $yeet to review my changes, commit and push them, and open or update the pull request."

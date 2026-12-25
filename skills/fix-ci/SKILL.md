@@ -1,6 +1,6 @@
 ---
 name: fix-ci
-description: Diagnoses failing continuous integration (CI) checks, fixes broken builds and flaky tests, and follows reruns to completion. Use for questions about red pipelines or requests to get CI green on a PR, branch, or main. Match the requested scope, including diagnosis only and local fixes.
+description: Use for “why is CI failing?”, build or pipeline failure logs, broken checks, flaky tests, or getting CI green. Diagnose even when the user asks for an explanation only. Fix and follow reruns when requested. Skip general explanations of CI.
 ---
 
 # Fix CI

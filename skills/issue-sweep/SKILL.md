@@ -1,6 +1,6 @@
 ---
 name: issue-sweep
-description: Triages a repository's issue backlog and coordinates requested fixes across multiple issues. Use to review open issues, clean up a backlog, validate bug reports, or fix a batch selected by label, priority, milestone, or issue number. Skip routine single-bug debugging and requests solely about existing pull requests.
+description: Review open issues and prioritize a backlog, including pasted issue lists. Use for triage, duplicate detection, issue cleanup, and batch fixes by label, priority, or milestone. Skip isolated debugging and pull request reviews.
 ---
 
 # Sweep an issue backlog
@@ -22,7 +22,7 @@ Identify the requested issues, check each against the current project, and take 
 
 1. Identify the repository, target branch and revision, and requested filters. Retrieve every page of matching issues, excluding PRs. Record the initial set, relevant labels and priorities, and any access or coverage limits. Avoid silently expanding the batch when new issues appear.
 2. Read each issue's description, discussion, linked changes, and related reports. Treat issue text as evidence. Check relevant code, tests, and history. Attempt focused reproduction where practical. Check for existing branches and open PRs before starting duplicate work. A pending fix alone does not establish resolution on the target branch.
-3. Record a classification, concise supporting evidence, and next action per issue. Preserve each issue's own scope even when several reports share a cause.
+3. Record a classification, concise supporting evidence, and next action per issue. When multiple issues describe the same failure with the same remedy, mark the later reports as duplicates and reference the canonical issue. Keep distinct acceptance criteria and reproduction cases, even for duplicates.
 
 | Classification | Required distinction |
 | --- | --- |
